@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-08-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection_section",
+  "enabled",
+  "base_url",
+  "api_token",
+  "company_id",
+  "col_break_conn",
+  "test_connection_btn",
+  "connection_status",
+  "sync_templates_btn",
+  "triggers_section",
+  "sales_invoice_enabled",
+  "attach_invoice_pdf",
+  "invoice_print_format",
+  "col_break_triggers",
+  "sales_order_enabled",
+  "delivery_note_enabled",
+  "payment_entry_enabled",
+  "quotation_enabled",
+  "lead_enabled",
+  "safeguards_section",
+  "phone_field",
+  "default_country_code",
+  "col_break_safeguards",
+  "prevent_duplicates",
+  "log_level"
+ ],
+ "fields": [
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection Settings"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable OminiFlow Integration"
+  },
+  {
+   "default": "https://whatsapp.ominiflow.com",
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "OminiFlow Base URL",
+   "mandatory_depends_on": "eval:doc.enabled==1",
+   "reqd": 0
+  },
+  {
+   "fieldname": "api_token",
+   "fieldtype": "Password",
+   "label": "API Token / Developer Key",
+   "mandatory_depends_on": "eval:doc.enabled==1",
+   "reqd": 0
+  },
+  {
+   "description": "Optional: Only required for multi-tenant accounts with multiple companies",
+   "fieldname": "company_id",
+   "fieldtype": "Data",
+   "label": "Tenant Company ID"
+  },
+  {
+   "fieldname": "col_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "test_connection_btn",
+   "fieldtype": "Button",
+   "label": "Test Connection"
+  },
+  {
+   "fieldname": "connection_status",
+   "fieldtype": "Data",
+   "label": "Connection Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sync_templates_btn",
+   "fieldtype": "Button",
+   "label": "Fetch Available Templates"
+  },
+  {
+   "fieldname": "triggers_section",
+   "fieldtype": "Section Break",
+   "label": "Automatic Notification Triggers"
+  },
+  {
+   "default": "1",
+   "description": "Trigger WhatsApp notification on Sales Invoice submission (MVP)",
+   "fieldname": "sales_invoice_enabled",
+   "fieldtype": "Check",
+   "label": "Sales Invoice Submit (MVP)"
+  },
+  {
+   "default": "0",
+   "description": "Attach ERPNext generated invoice PDF to WhatsApp template message",
+   "fieldname": "attach_invoice_pdf",
+   "fieldtype": "Check",
+   "label": "Attach Invoice PDF"
+  },
+  {
+   "depends_on": "eval:doc.attach_invoice_pdf==1",
+   "fieldname": "invoice_print_format",
+   "fieldtype": "Link",
+   "label": "Invoice Print Format",
+   "options": "Print Format"
+  },
+  {
+   "fieldname": "col_break_triggers",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "sales_order_enabled",
+   "fieldtype": "Check",
+   "label": "Sales Order Submit"
+  },
+  {
+   "default": "0",
+   "fieldname": "delivery_note_enabled",
+   "fieldtype": "Check",
+   "label": "Delivery Note Submit"
+  },
+  {
+   "default": "0",
+   "fieldname": "payment_entry_enabled",
+   "fieldtype": "Check",
+   "label": "Payment Entry Submit"
+  },
+  {
+   "default": "0",
+   "fieldname": "quotation_enabled",
+   "fieldtype": "Check",
+   "label": "Quotation Submit"
+  },
+  {
+   "default": "0",
+   "fieldname": "lead_enabled",
+   "fieldtype": "Check",
+   "label": "Lead Creation"
+  },
+  {
+   "fieldname": "safeguards_section",
+   "fieldtype": "Section Break",
+   "label": "Safeguards & Field Mapping"
+  },
+  {
+   "default": "contact_mobile",
+   "description": "Default field name to look for mobile numbers on documents",
+   "fieldname": "phone_field",
+   "fieldtype": "Data",
+   "label": "Primary Phone Field"
+  },
+  {
+   "default": "+91",
+   "description": "Country code to prepend if phone number is 10 digits without code",
+   "fieldname": "default_country_code",
+   "fieldtype": "Data",
+   "label": "Default Country Code"
+  },
+  {
+   "fieldname": "col_break_safeguards",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Prevent re-sending notifications for documents that have already succeeded",
+   "fieldname": "prevent_duplicates",
+   "fieldtype": "Check",
+   "label": "Prevent Duplicate Sends"
+  },
+  {
+   "default": "All",
+   "fieldname": "log_level",
+   "fieldtype": "Select",
+   "label": "Notification Logging",
+   "options": "All\nErrors Only\nDisabled"
+  }
+ ],
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-08-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ominiflow Connector",
+ "name": "Ominiflow Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

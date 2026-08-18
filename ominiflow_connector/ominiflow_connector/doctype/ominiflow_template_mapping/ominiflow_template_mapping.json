@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:mapping_name",
+ "creation": "2026-08-18 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mapping_name",
+  "enabled",
+  "reference_doctype",
+  "trigger_event",
+  "col_break_1",
+  "template_name",
+  "template_language",
+  "recipient_phone_field",
+  "pdf_section",
+  "attach_document_print",
+  "col_break_pdf",
+  "print_format",
+  "letter_head",
+  "variables_section",
+  "variables"
+ ],
+ "fields": [
+  {
+   "fieldname": "mapping_name",
+   "fieldtype": "Data",
+   "label": "Mapping Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document Type",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "default": "on_submit",
+   "fieldname": "trigger_event",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Trigger Event",
+   "options": "on_submit\non_update\nafter_insert",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Exact name of the template approved in OminiFlow / Meta",
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "WhatsApp Template Name",
+   "reqd": 1
+  },
+  {
+   "default": "en",
+   "description": "Language code (e.g. en, en_US, hi, ar)",
+   "fieldname": "template_language",
+   "fieldtype": "Data",
+   "label": "Template Language",
+   "reqd": 1
+  },
+  {
+   "default": "contact_mobile",
+   "description": "Doc field holding recipient phone (leave blank to auto-detect)",
+   "fieldname": "recipient_phone_field",
+   "fieldtype": "Data",
+   "label": "Recipient Phone Field"
+  },
+  {
+   "fieldname": "pdf_section",
+   "fieldtype": "Section Break",
+   "label": "PDF Attachment (Document Print)"
+  },
+  {
+   "default": "0",
+   "description": "Attach ERPNext generated PDF print format to WhatsApp template message",
+   "fieldname": "attach_document_print",
+   "fieldtype": "Check",
+   "label": "Attach PDF Print Format"
+  },
+  {
+   "fieldname": "col_break_pdf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.attach_document_print==1",
+   "fieldname": "print_format",
+   "fieldtype": "Link",
+   "label": "Print Format",
+   "options": "Print Format"
+  },
+  {
+   "depends_on": "eval:doc.attach_document_print==1",
+   "fieldname": "letter_head",
+   "fieldtype": "Link",
+   "label": "Letter Head",
+   "options": "Letter Head"
+  },
+  {
+   "fieldname": "variables_section",
+   "fieldtype": "Section Break",
+   "label": "Template Variable Mappings"
+  },
+  {
+   "description": "Map template body variables ({{1}}, {{2}}, etc.) in order.",
+   "fieldname": "variables",
+   "fieldtype": "Table",
+   "label": "Variables",
+   "options": "Ominiflow Template Variable Item"
+  }
+ ],
+ "links": [],
+ "modified": "2026-08-18 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ominiflow Connector",
+ "name": "Ominiflow Template Mapping",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

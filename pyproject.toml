@@ -1,0 +1,20 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "ominiflow_connector"
+authors = [
+    { name = "CodecrispTech", email = "support@ominiflow.com" }
+]
+description = "OminiFlow ERPNext Connector - Official WhatsApp notifications, templates, and messaging for ERPNext"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "requests>=2.28.0"
+]
+
+[project.urls]
+Homepage = "https://ominiflow.com"
+Repository = "https://github.com/CodecrispTech/ominiflow_erpNext"
